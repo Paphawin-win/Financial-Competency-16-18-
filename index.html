@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Competency Framework - มัธยมศึกษาตอนปลาย</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --accent-gold: #c5a059;
+            --success-green: #2d6a4f;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 1. Header Area */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), #0f172a);
+            color: var(--white);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid var(--accent-gold);
+        }
+
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* 2. Characteristics Cards */
+        .section-title {
+            color: var(--primary-blue);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .char-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--success-green);
+            transition: var(--transition);
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .char-card h3 {
+            color: var(--success-green);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .char-card p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        /* 3. K-S-A Interactive Tabs */
+        .tabs-container {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: #f1f5f9;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #64748b;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .tab-content {
+            padding: 30px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .ksa-list {
+            list-style: none;
+        }
+
+        .ksa-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .ksa-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ksa-list li::before {
+            content: "•";
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* 4. Sub-competency Expandable Cards */
+        .comp-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .comp-item {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .comp-header {
+            padding: 20px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .comp-header:hover {
+            background: #f8fafc;
+        }
+
+        .comp-title {
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comp-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #fdfdfd;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .comp-item.open .comp-body {
+            max-height: 500px;
+            padding: 20px;
+        }
+
+        .comp-item.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .arrow {
+            transition: var(--transition);
+            width: 20px;
+            height: 20px;
+            fill: #64748b;
+        }
+
+        /* 5. Activity Ideas */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .activity-card {
+            background: linear-gradient(to bottom right, #ffffff, #f1f5f9);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px dashed var(--accent-gold);
+        }
+
+        .act-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .activity-card h4 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .activity-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 6. Key Message Banner */
+        .banner {
+            background: var(--success-green);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 50px;
+            box-shadow: 0 10px 20px -5px rgba(45, 106, 79, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(20deg);
+        }
+
+        .banner h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .section-title { font-size: 1.2rem; }
+            .tab-btn { font-size: 0.85rem; padding: 12px 5px; }
+            .banner h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="header-icon">🏦</div>
+        <h1>กรอบสมรรถนะทางการเงิน (Financial Competency)</h1>
+        <p>Framework ของธนาคารแห่งประเทศไทย สำหรับผู้เรียนช่วงวัยที่ 5</p>
+        <span class="tag">มัธยมศึกษาตอนปลาย (อายุ 16 - 18 ปี)</span>
+    </header>
+
+    <!-- Financial Characteristics -->
+    <h2 class="section-title"><span>🌟</span> คุณลักษณะสำคัญของวัยมัธยมปลาย</h2>
+    <div class="char-grid">
+        <div class="char-card">
+            <h3>ความรับผิดชอบ</h3>
+            <p>เริ่มบริหารจัดการเงินส่วนตัว ประเมินคุณภาพและราคาก่อนซื้อ รู้เท่าทันกลยุทธ์การตลาด</p>
+        </div>
+        <div class="char-card">
+            <h3>การวางแผนอาชีพ</h3>
+            <p>เข้าใจความถนัดของตนเอง มองภาพอาชีพในอนาคต และเข้าใจบทบาทพลเมืองผู้เสียภาษี</p>
+        </div>
+        <div class="char-card">
+            <h3>การบริหารเชิงลึก</h3>
+            <p>ออกแบบแผนการเงินระยะยาว เข้าใจดอกเบี้ยทบต้น และตระหนักว่า High Risk = High Return</p>
+        </div>
+        <div class="char-card">
+            <h3>ความเข้าใจระบบ</h3>
+            <p>เข้าใจบทบาทหน่วยงานเศรษฐกิจ และตระหนักถึงภัยของการใช้บริการทางการเงินนอกระบบ</p>
+        </div>
+    </div>
+
+    <!-- K-S-A Interactive Tabs -->
+    <h2 class="section-title"><span>🧩</span> องค์ประกอบสมรรถนะ (K-S-A)</h2>
+    <div class="tabs-container">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'knowledge')">Knowledge (ความรู้)</button>
+            <button class="tab-btn" onclick="openTab(event, 'skills')">Skills (ทักษะ)</button>
+            <button class="tab-btn" onclick="openTab(event, 'attitudes')">Attitudes (เจตคติ)</button>
+        </div>
+
+        <div id="knowledge" class="tab-content active">
+            <ul class="ksa-list">
+                <li>ความรู้เรื่องระบบภาษี (ภาษีเงินได้, ภาษีมูลค่าเพิ่ม) และสวัสดิการของแต่ละอาชีพ</li>
+                <li>ความเข้าใจเรื่องอัตราแลกเปลี่ยนเงินตราต่างประเทศและค่าธรรมเนียมที่เกี่ยวข้อง</li>
+                <li>ความรู้เรื่องสินทรัพย์การลงทุนประเภทต่างๆ รวมถึงสินทรัพย์ดิจิทัล</li>
+                <li>ความเข้าใจในกลไกของหน่วยงานในระบบเศรษฐกิจการเงินและการคลัง</li>
+            </ul>
+        </div>
+
+        <div id="skills" class="tab-content">
+            <ul class="ksa-list">
+                <li>สามารถคำนวณและออกแบบแผนการเงินที่รวมการออมและการลงทุนระยะยาวได้</li>
+                <li>มีทักษะในการสืบค้นข้อมูล ตรวจสอบความน่าเชื่อถือ และแจ้งเบาะแสมิจฉาชีพ</li>
+                <li>สามารถตัดสินใจเลือกใช้บริการทางการเงินโดยเปรียบเทียบความคุ้มค่าและสิทธิประโยชน์</li>
+                <li>ทักษะการวิเคราะห์โฆษณาและกลยุทธ์การตลาดที่ส่งผลต่อพฤติกรรมการบริโภค</li>
+            </ul>
+        </div>
+
+        <div id="attitudes" class="tab-content">
+            <ul class="ksa-list">
+                <li>ตระหนักว่าเงินไม่ใช่ปัจจัยเดียวและไม่ใช่ปัจจัยหลักในการเป็นที่ยอมรับในสังคม</li>
+                <li>เห็นความสำคัญของการบริโภคที่ยั่งยืนและการรักษาสิทธิของผู้ใช้บริการ</li>
+                <li>ตระหนักถึงผลกระทบระยะยาวของรอยเท้าดิจิทัล (Digital Footprint) ทางการเงิน</li>
+                <li>มีความรับผิดชอบต่อหน้าที่พลเมืองในการมีส่วนร่วมในระบบเศรษฐกิจที่ถูกต้อง</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sub-competency Expandable Cards -->
+    <h2 class="section-title"><span>📊</span> สมรรถนะ 6 ด้านที่พึงมี</h2>
+    <div class="comp-grid">
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>💰</span> มูลค่าของเงินและการแลกเปลี่ยน</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                สามารถเปรียบเทียบอัตราแลกเปลี่ยนเพื่อความคุ้มค่าสูงสุด และตระหนักถึงคุณค่าของเงินที่ไม่ได้สะท้อนถึงเกียรติยศเพียงอย่างเดียว
+            </div>
+        </div>
+
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>📝</span> การจัดการรายได้และภาษี</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                เข้าใจความเชื่อมโยงระหว่างอาชีพ รายได้ และหน้าที่การเสียภาษี รวมถึงรู้จักสิทธิประโยชน์ทางภาษีที่ควรได้รับ
+            </div>
+        </div>
+
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>🛒</span> การใช้จ่ายและหนี้สิน</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                เน้นการบริโภคที่ยั่งยืน ไม่ฟุ่มเฟือย รู้เท่าทันโฆษณา และหลีกเลี่ยงการก่อหนี้นอกระบบที่มีความเสี่ยงสูง
+            </div>
+        </div>
+
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>📈</span> การออมและการลงทุน</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                วางแผนเป้าหมายระยะยาว เข้าใจพลังของดอกเบี้ยทบต้น และศึกษาความเสี่ยงก่อนลงทุนในสินทรัพย์ใหม่ๆ เช่น Digital Assets
+            </div>
+        </div>
+
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>🛡️</span> ภัยทางการเงินและความเสี่ยง</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                ป้องกันตนเองจาก Scam และมิจฉาชีพออนไลน์ ตระหนักถึงข้อมูลส่วนตัวบนโลกดิจิทัลที่จะส่งผลต่อประวัติทางการเงิน
+            </div>
+        </div>
+
+        <div class="comp-item">
+            <div class="comp-header" onclick="toggleComp(this)">
+                <div class="comp-title"><span>⚖️</span> สิทธิและหน้าที่ผู้ใช้บริการ</div>
+                <svg class="arrow" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+            </div>
+            <div class="comp-body">
+                รู้แหล่งข้อมูลที่เป็นกลาง รู้วิธีการร้องเรียน และเข้าใจบทบาทของตนเองในระบบสถาบันการเงินที่ถูกต้องตามกฎหมาย
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Ideas -->
+    <h2 class="section-title"><span>💡</span> ไอเดียกิจกรรมจัดการเรียนรู้</h2>
+    <div class="activity-grid">
+        <div class="activity-card">
+            <span class="act-icon">🎮</span>
+            <h4>Financial Simulation</h4>
+            <p>จำลองสถานการณ์การใช้ชีวิตและการเลือกเส้นทางอาชีพภายใต้ข้อจำกัด</p>
+        </div>
+        <div class="activity-card">
+            <span class="act-icon">📂</span>
+            <h4>PBL: My First Portfolio</h4>
+            <p>โครงงานจัดทำแผนการออม การลงทุน และการวางแผนภาษีเบื้องต้น</p>
+        </div>
+        <div class="activity-card">
+            <span class="act-icon">🗣️</span>
+            <h4>Critical Discussion</h4>
+            <p>โต้วาทีประเด็น "เงินสด vs เงินผ่อน" หรือ "ความจำเป็น vs ความต้องการ"</p>
+        </div>
+        <div class="activity-card">
+            <span class="act-icon">🔗</span>
+            <h4>Interdisciplinary</h4>
+            <p>บูรณาการคณิตศาสตร์และสังคมศึกษาเข้ากับการคำนวณดอกเบี้ยจริง</p>
+        </div>
+    </div>
+
+    <!-- Key Message Banner -->
+    <div class="banner">
+        <h2>"สร้างวินัยวันนี้ เพื่อรากฐานการเงินที่มั่นคงในวันหน้า"</h2>
+        <p>นักเรียนมัธยมปลายคือวัยแห่งการเตรียมตัวสู่โลกการทำงานและการบริหารเงินอย่างเต็มรูปแบบ</p>
+    </div>
+</div>
+
+<script>
+    // Tab switching logic
+    function openTab(evt, tabName) {
+        let i, tabContent, tabBtns;
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].classList.remove("active");
+        }
+        tabBtns = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Accordion logic for competencies
+    function toggleComp(element) {
+        const item = element.parentElement;
+        const isOpen = item.classList.contains('open');
+        
+        // Close other open items (Optional)
+        const allItems = document.querySelectorAll('.comp-item');
+        allItems.forEach(i => i.classList.remove('open'));
+        
+        // Toggle current item
+        if (!isOpen) {
+            item.classList.add('open');
+        }
+    }
+</script>
+
+</body>
+</html>
